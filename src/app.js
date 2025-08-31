@@ -1,34 +1,75 @@
 const express = require("express");
+require("./config/database");
 const app = express();
+const User = require("./models/user");
+app.use(express.json()); 
+app.post("/singup",async(req,res)=>{
+    const user = new User({
+        firstName: "Akshay",
+        lastName: "Yadav",
+        emailId: "navleshkumar604@gmail.com",
+        password: "navlesh123"
 
-const { adminAuth, userAuth } = require("./middlewares/auth");
+    });
+    try{
+    await user.save(); 
+    res.send("user added sucessfully")
+
+
+    }
+    catch(err){
+        res.status(400).send("Error saving the user"+err.message);
+
+
+    }
+    /// promise
+    // creating a new instanmces of the user models
+    // const user = new User(userObj);
+});// route handler
+
+// require("./config/database");
+// require("./config/database");
+
+// const { adminAuth, userAuth } = require("./middlewares/auth");
 
 // Apply middlewares
-app.use("/admin", adminAuth);
+// app.use("/admin", adminAuth);
 // app.get("/user",userAuth,(req,res)=>{
 //         res.send("User Data Sent");
 // })
 
-app.post("user/login",(req,res)=>{
-        res.send("User logged in successfully");
-});
+// app.post("user/login",(req,res)=>{
+//         res.send("User logged in successfully");
+// });
 
-app.get("/user/data",userAuth,(req,res)=>{
-        res.send("User Data Sent");
-});
+// app.get("/getUserData",(req,res)=>{
+//     // logic of Dtaa call and get user data
+   
+//     throw new Error("dvvdghadvHJS");
 
-// app.use("/user", userAuth);
+//     res.send("User Data Sent");
+// })
+// // app.get("/user/data",userAuth,(req,res)=>{
+// //         res.send("User Data Sent");
+// // });
 
-// Routes
-app.get("/admin/getAllData", (req, res) => {
-    res.send("All Data Sent");
-});
+// // app.use("/user", userAuth);
 
-app.get("/admin/deleteUser", (req, res) => {
-    res.send("Deleted the user");
-});
+// // Routes
+// // app.get("/admin/getAllData", (req, res) => {
+// //     res.send("All Data Sent");
+// // });
 
-// Start server
+// // app.get("/admin/deleteUser", (req, res) => {
+// //     res.send("Deleted the user");
+// // });
+
+// //Start server
+// app.use("/",(err,req,res,next)=>{
+//     if(err){
+//         res.status(500).send("something went wrong");
+//     }
+// })
 app.listen(3000, () => {
     console.log("Server is successfully listening on port 3000");
 });
